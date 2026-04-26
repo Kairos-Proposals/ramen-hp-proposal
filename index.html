@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ラーメンチェーン ホームページ 制作提案書 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1A0E08;
+  --ink-mid: #2C1A10;
+  --red: #B82010;
+  --red-light: rgba(184,32,16,0.1);
+  --red-border: rgba(184,32,16,0.25);
+  --gold: #C08030;
+  --gold-light: rgba(192,128,48,0.1);
+  --gold-border: rgba(192,128,48,0.3);
+  --cream: #F5EFE0;
+  --warm: #EDE3CF;
+  --paper: #F9F4E8;
+  --gray: #7A6858;
+  --white: #FDFAF3;
+  --stone: #DDD5C0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Serif JP',serif; background:var(--paper); color:var(--ink); overflow-x:hidden; }
+
+/* ===== HERO ===== */
+.hero {
+  background:var(--ink); min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:80px 28px 64px; position:relative; overflow:hidden;
+}
+
+/* 和紙テクスチャ風 */
+.hero::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity:0.5;
+}
+
+.hero-stripe {
+  position:absolute; top:0; left:0; right:0; height:5px;
+  background:repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 60px, var(--gold) 60px, var(--gold) 62px, var(--red) 62px, var(--red) 122px);
+}
+
+/* 大きな漢字の背景装飾 */
+.hero-kanji {
+  position:absolute; right:-20px; top:50%; transform:translateY(-50%);
+  font-size:clamp(160px, 40vw, 320px); font-weight:900; line-height:1;
+  color:rgba(255,255,255,0.025); letter-spacing:-0.05em; pointer-events:none;
+  writing-mode:vertical-rl; text-orientation:mixed;
+  font-family:'Noto Serif JP',serif;
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid rgba(255,255,255,0.2); padding:5px 16px;
+  font-family:'DM Mono',monospace; font-size:10px;
+  color:rgba(255,255,255,0.6); letter-spacing:0.12em;
+  text-transform:uppercase; margin-bottom:32px; width:fit-content;
+  background:rgba(255,255,255,0.05);
+}
+
+.hero-jp-label {
+  font-size:12px; color:var(--gold); letter-spacing:0.2em;
+  margin-bottom:16px; font-weight:700;
+}
+
+.hero h1 {
+  font-size:clamp(30px,7vw,60px); font-weight:900; color:var(--white);
+  line-height:1.3; margin-bottom:8px; letter-spacing:0.02em;
+}
+
+.hero h1 .sub-en {
+  display:block; font-family:'DM Mono',monospace; font-size:clamp(11px,2vw,14px);
+  font-weight:400; color:rgba(255,255,255,0.35); letter-spacing:0.15em;
+  margin-bottom:12px; text-transform:uppercase;
+}
+
+.hero-divider {
+  width:48px; height:2px;
+  background:linear-gradient(90deg, var(--red), var(--gold));
+  margin:20px 0;
+}
+
+.hero-sub {
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:13px; color:rgba(255,255,255,0.5);
+  line-height:1.9; max-width:480px; margin-bottom:44px;
+  font-weight:300;
+}
+
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:rgba(255,255,255,0.1); max-width:380px;
+}
+.stat { background:rgba(255,255,255,0.04); padding:16px 10px; text-align:center; }
+.stat-val {
+  display:block; font-family:'Noto Serif JP',serif;
+  font-size:22px; font-weight:900; color:var(--gold);
+  line-height:1; margin-bottom:5px;
+}
+.stat-label { font-size:10px; color:rgba(255,255,255,0.35); font-family:'DM Mono',monospace; line-height:1.4; }
+
+/* ===== SECTION ===== */
+.section { padding:72px 28px; }
+
+.sec-label {
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--red);
+  letter-spacing:0.18em; text-transform:uppercase; margin-bottom:6px;
+}
+
+.sec-title-wrap { margin-bottom:20px; }
+
+.sec-title-jp {
+  display:block; font-family:'Noto Serif JP',serif;
+  font-size:clamp(22px,5vw,36px); font-weight:900;
+  color:var(--ink); line-height:1.3; margin-bottom:4px;
+}
+
+.sec-title-en {
+  display:block; font-family:'DM Mono',monospace;
+  font-size:11px; color:var(--gray); letter-spacing:0.12em;
+}
+
+.sec-body {
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:14px; line-height:1.9; color:var(--gray); font-weight:300;
+}
+
+/* ===== INSIGHT ===== */
+.insight { background:var(--white); }
+
+/* 二層ターゲット */
+.dual-target {
+  margin-top:28px; border:1px solid var(--stone);
+  background:var(--ink); border-radius:0;
+  position:relative; overflow:hidden;
+}
+
+.dual-target::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--red), var(--gold));
+}
+
+.dual-header {
+  padding:18px 24px; border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.dual-header h3 {
+  font-size:15px; font-weight:700; color:var(--white);
+  margin-bottom:4px;
+}
+
+.dual-header p {
+  font-family:'DM Mono',monospace; font-size:10px;
+  color:rgba(255,255,255,0.35); letter-spacing:0.08em;
+}
+
+.dual-cols {
+  display:grid; grid-template-columns:1fr 1fr;
+}
+
+.dual-col {
+  padding:20px 22px;
+}
+
+.dual-col:first-child { border-right:1px solid rgba(255,255,255,0.07); }
+
+.dual-col-tag {
+  display:inline-block; font-family:'DM Mono',monospace; font-size:10px;
+  padding:2px 8px; margin-bottom:10px; letter-spacing:0.08em;
+}
+
+.dual-col-tag.a { color:var(--red); background:var(--red-light); border:1px solid var(--red-border); }
+.dual-col-tag.b { color:var(--gold); background:var(--gold-light); border:1px solid var(--gold-border); }
+
+.dual-col h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:8px; }
+
+.dual-col ul { list-style:none; display:flex; flex-direction:column; gap:5px; }
+.dual-col ul li {
+  font-family:'Noto Sans JP',sans-serif; font-size:12px;
+  color:rgba(255,255,255,0.4); line-height:1.6; display:flex; gap:6px;
+}
+.dual-col ul li::before { content:'—'; color:var(--gold); opacity:0.5; flex-shrink:0; }
+
+.insight-note {
+  margin-top:16px; padding:16px 18px;
+  background:var(--gold-light); border:1px solid var(--gold-border);
+  border-left:3px solid var(--gold);
+  font-family:'Noto Sans JP',sans-serif; font-size:13px;
+  color:#7A5A20; line-height:1.8;
+}
+
+/* ===== PAGE STRUCTURE ===== */
+.pages { background:var(--ink); padding:72px 28px; }
+.pages .sec-label { color:var(--gold); }
+.pages .sec-title-jp { color:var(--white); }
+.pages .sec-title-en { color:rgba(255,255,255,0.25); }
+.pages .sec-body { color:rgba(255,255,255,0.4); }
+
+.pages-list {
+  display:flex; flex-direction:column; gap:0;
+  margin-top:28px; border:1px solid rgba(255,255,255,0.08);
+}
+
+.page-row {
+  display:grid; grid-template-columns:40px 1fr auto;
+  gap:14px; align-items:center; padding:14px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  transition:background 0.15s;
+}
+.page-row:last-child { border-bottom:none; }
+.page-row:hover { background:rgba(255,255,255,0.03); }
+
+.page-row-num {
+  font-family:'Noto Serif JP',serif; font-size:20px;
+  font-weight:900; color:rgba(255,255,255,0.12); line-height:1; text-align:center;
+}
+
+.page-row-info h4 {
+  font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px;
+}
+
+.page-row-info p {
+  font-family:'Noto Sans JP',sans-serif; font-size:11px;
+  color:rgba(255,255,255,0.35); line-height:1.5;
+}
+
+.page-tag {
+  font-family:'DM Mono',monospace; font-size:9px; padding:2px 7px;
+  white-space:nowrap; letter-spacing:0.05em;
+}
+.page-tag.both { color:var(--gold); background:var(--gold-light); border:1px solid var(--gold-border); }
+.page-tag.biz { color:#F09060; background:rgba(240,144,96,0.1); border:1px solid rgba(240,144,96,0.25); }
+.page-tag.gen { color:#90C0F0; background:rgba(144,192,240,0.1); border:1px solid rgba(144,192,240,0.25); }
+
+/* ===== DESIGN ===== */
+.design { background:var(--cream); }
+.design-points { display:flex; flex-direction:column; gap:12px; margin-top:28px; }
+.design-point {
+  display:grid; grid-template-columns:36px 1fr; gap:14px;
+  padding:18px 20px; background:var(--paper);
+  border:1px solid var(--stone); align-items:start;
+  border-left:3px solid var(--red);
+}
+.d-icon { font-size:20px; text-align:center; margin-top:2px; }
+.design-point h3 {
+  font-size:14px; font-weight:700; color:var(--ink); margin-bottom:5px;
+}
+.design-point p {
+  font-family:'Noto Sans JP',sans-serif; font-size:12px; color:var(--gray); line-height:1.7;
+}
+
+/* ===== ESTIMATE ===== */
+.estimate { background:var(--white); }
+.estimate-box {
+  margin-top:24px; border:1px solid var(--stone);
+  position:relative; overflow:hidden;
+}
+.estimate-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--red), var(--gold));
+}
+.estimate-header {
+  padding:18px 22px 16px; border-bottom:1px solid var(--stone);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:8px; background:var(--warm);
+}
+.estimate-header h3 { font-size:15px; font-weight:700; color:var(--ink); }
+.estimate-price { font-size:26px; font-weight:900; color:var(--red); line-height:1; }
+.estimate-price small {
+  font-family:'Noto Sans JP',sans-serif; font-size:11px; color:var(--gray); margin-left:4px;
+}
+.estimate-rows { padding:14px 22px; background:var(--paper); }
+.estimate-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 0; border-bottom:1px solid var(--stone); font-size:13px;
+}
+.estimate-row:last-child { border-bottom:none; }
+.estimate-row-label { font-family:'Noto Sans JP',sans-serif; color:var(--gray); }
+.estimate-row-val { font-family:'DM Mono',monospace; font-size:12px; color:var(--ink); }
+.estimate-note {
+  margin:0 22px 18px; padding:12px 14px;
+  background:var(--red-light); border:1px solid var(--red-border);
+  font-family:'Noto Sans JP',sans-serif; font-size:12px; color:var(--red); line-height:1.7;
+}
+
+/* ===== PROCESS ===== */
+.process { background:var(--warm); }
+.process-steps { display:flex; flex-direction:column; margin-top:28px; }
+.step { display:grid; grid-template-columns:44px 1fr; gap:14px; padding-bottom:24px; }
+.step:last-child { padding-bottom:0; }
+.step-left { display:flex; flex-direction:column; align-items:center; }
+.step-num {
+  width:36px; height:36px; background:var(--red); display:flex;
+  align-items:center; justify-content:center;
+  font-family:'Noto Serif JP',serif; font-size:16px; font-weight:900;
+  color:var(--white); flex-shrink:0;
+}
+.step-line { width:1px; flex:1; background:var(--stone); margin-top:6px; }
+.step:last-child .step-line { display:none; }
+.step-content { padding-top:5px; }
+.step-content h3 { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:5px; }
+.step-content p { font-family:'Noto Sans JP',sans-serif; font-size:13px; color:var(--gray); line-height:1.7; }
+.step-duration {
+  display:inline-block; font-family:'DM Mono',monospace; font-size:10px;
+  color:var(--red); background:var(--red-light); padding:2px 8px; margin-top:6px;
+}
+
+/* ===== PORTFOLIO ===== */
+.portfolio { background:var(--ink); padding:72px 28px; }
+.portfolio .sec-label { color:var(--gold); }
+.portfolio .sec-title-jp { color:var(--white); }
+.portfolio .sec-title-en { color:rgba(255,255,255,0.2); }
+.portfolio-links { display:flex; flex-direction:column; gap:1px; margin-top:24px; background:rgba(255,255,255,0.07); }
+.portfolio-link {
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(255,255,255,0.03); padding:16px 20px; text-decoration:none; transition:background 0.2s;
+}
+.portfolio-link:hover { background:rgba(255,255,255,0.07); }
+.portfolio-link h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.portfolio-link p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); }
+.p-arrow { color:var(--gold); font-size:16px; }
+
+/* ===== CTA ===== */
+.cta { background:var(--paper); padding:72px 28px; text-align:center; }
+.cta-box {
+  background:var(--white); border:1px solid var(--stone);
+  padding:36px 24px; margin-top:28px; position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--red), var(--gold));
+}
+.cta-name { font-size:22px; font-weight:900; color:var(--ink); margin-bottom:4px; }
+.cta-role { font-family:'DM Mono',monospace; font-size:11px; color:var(--gray); margin-bottom:20px; }
+.cta-divider { height:1px; background:var(--stone); margin:18px 0; }
+.cta-message { font-family:'Noto Sans JP',sans-serif; font-size:13px; color:var(--gray); line-height:1.9; }
+
+footer { background:var(--ink); border-top:1px solid rgba(255,255,255,0.06); padding:18px 28px; text-align:center; }
+footer p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.2); }
+
+/* ===== PC ===== */
+@media (min-width:768px) {
+  .hero { padding:100px 64px; }
+  .section,.pages,.portfolio,.cta { padding:96px 64px; }
+  .design-points { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .process-steps { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .step { padding-bottom:0; }
+  .portfolio-links { display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .cta-box { max-width:520px; margin:28px auto 0; padding:48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-kanji">麺</div>
+  <div class="hero-badge">nakamura_L 様　制作提案書</div>
+  <div class="hero-jp-label">ラーメンチェーン　ホームページ制作提案</div>
+  <h1>
+    <span class="sub-en">Homepage Proposal / Ramen Chain</span>
+    一杯の熱さと、<br>商機をともに。
+  </h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">
+    表向きはラーメン店のHP、本音はフランチャイズ加盟を獲得したい——この二つのターゲットを同時に設計できるチームが、この案件に必要だと感じました。Kairosが一貫してご提案します。
+  </p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">十</span><span class="stat-label">10ページ<br>構成案</span></div>
+    <div class="stat"><span class="stat-val">15万〜</span><span class="stat-label">概算<br>見積もり</span></div>
+    <div class="stat"><span class="stat-val">二層</span><span class="stat-label">ターゲット<br>設計</span></div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="section insight">
+  <div class="sec-label">Our Insight</div>
+  <div class="sec-title-wrap">
+    <span class="sec-title-jp">この案件の、本質。</span>
+    <span class="sec-title-en">Two targets. One site.</span>
+  </div>
+  <p class="sec-body">ご依頼内容を拝見して、単なるラーメン店HPではないと感じました。一般客への訴求とフランチャイズ加盟獲得——二つの目的を一つのサイトで実現する設計が必要な案件です。</p>
+
+  <div class="dual-target">
+    <div class="dual-header">
+      <h3>2ターゲットを同時に設計する</h3>
+      <p>KEY INSIGHT — どちらかを犠牲にしない構成を提案します</p>
+    </div>
+    <div class="dual-cols">
+      <div class="dual-col">
+        <span class="dual-col-tag a">TARGET A</span>
+        <h4>ラーメンを食べたい人</h4>
+        <ul>
+          <li>美味しそうな写真・雰囲気</li>
+          <li>メニュー・価格・営業時間</li>
+          <li>店舗アクセス・地図</li>
+          <li>一人でも入りやすい空気感</li>
+        </ul>
+      </div>
+      <div class="dual-col">
+        <span class="dual-col-tag b">TARGET B</span>
+        <h4>加盟を検討するビジネスマン</h4>
+        <ul>
+          <li>ブランドの信頼感・実績</li>
+          <li>加盟メリット・サポート体制</li>
+          <li>収益モデル・導入事例</li>
+          <li>問い合わせへの明確な導線</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-note">
+    💡 <strong>設計のポイント：</strong>トップページは一般客・加盟希望者どちらにも響くデザインにしつつ、フランチャイズ加盟ページへの導線をさりげなく配置。「なんとなくサイトを見ていたら加盟ページに辿り着いた」という自然な流れを設計します。
+  </div>
+</section>
+
+<!-- PAGE STRUCTURE -->
+<section class="pages">
+  <div class="sec-label">Page Structure</div>
+  <div class="sec-title-wrap">
+    <span class="sec-title-jp">十ページ、構成案。</span>
+    <span class="sec-title-en">10 pages / Dual target design</span>
+  </div>
+  <p class="sec-body">一般客向け・加盟希望者向けのページを整理した構成案です。ヒアリング後に最適化します。</p>
+  <div class="pages-list">
+    <div class="page-row"><div class="page-row-num">一</div><div class="page-row-info"><h4>TOP / ホーム</h4><p>ブランドの世界観・こだわり・各ページへの自然な導線</p></div><span class="page-tag both">両者向け</span></div>
+    <div class="page-row"><div class="page-row-num">二</div><div class="page-row-info"><h4>商品紹介（メニュー）</h4><p>ラーメン・サイドメニューを食欲全開で掲載</p></div><span class="page-tag gen">一般客向け</span></div>
+    <div class="page-row"><div class="page-row-num">三</div><div class="page-row-info"><h4>会社紹介</h4><p>理念・代表メッセージ・歴史。加盟希望者の信頼にも直結</p></div><span class="page-tag both">両者向け</span></div>
+    <div class="page-row"><div class="page-row-num">四</div><div class="page-row-info"><h4>店舗情報</h4><p>各店舗の住所・営業時間・アクセスマップ</p></div><span class="page-tag gen">一般客向け</span></div>
+    <div class="page-row"><div class="page-row-num">五</div><div class="page-row-info"><h4>採用情報</h4><p>アルバイト・社員募集。チェーン展開の実績をアピール</p></div><span class="page-tag both">両者向け</span></div>
+    <div class="page-row"><div class="page-row-num">六</div><div class="page-row-info"><h4>フランチャイズ加盟募集</h4><p>加盟メリット・サポート体制・収益モデル・問い合わせCTA</p></div><span class="page-tag biz">加盟希望者向け</span></div>
+    <div class="page-row"><div class="page-row-num">七</div><div class="page-row-info"><h4>会社概要</h4><p>法人情報・沿革・取引先実績</p></div><span class="page-tag biz">加盟希望者向け</span></div>
+    <div class="page-row"><div class="page-row-num">八</div><div class="page-row-info"><h4>利用規約</h4><p>サービス利用に関する規約ページ</p></div><span class="page-tag both">両者向け</span></div>
+    <div class="page-row"><div class="page-row-num">九</div><div class="page-row-info"><h4>地図・アクセス</h4><p>Googleマップ埋め込み・最寄り駅からの行き方</p></div><span class="page-tag gen">一般客向け</span></div>
+    <div class="page-row"><div class="page-row-num">十</div><div class="page-row-info"><h4>お問い合わせ</h4><p>一般・フランチャイズ加盟、種別選択できるフォーム</p></div><span class="page-tag both">両者向け</span></div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section class="section design">
+  <div class="sec-label">Design Direction</div>
+  <div class="sec-title-wrap">
+    <span class="sec-title-jp">デザインの方針。</span>
+    <span class="sec-title-en">Craft × Trust × Appetite</span>
+  </div>
+  <p class="sec-body">参考サイトのような「職人の温かみ」と「信頼感」を両立したデザインを目指します。赤系・力強さはそのままに、和のテイストを加えた構成です。</p>
+  <div class="design-points">
+    <div class="design-point">
+      <div class="d-icon">🎨</div>
+      <div><h3>赤×黒×クリームの和モダン設計</h3><p>力強い赤と墨色の黒、和紙のようなクリームを組み合わせ。参考サイトの職人感・温かみを意識したカラー設計。</p></div>
+    </div>
+    <div class="design-point">
+      <div class="d-icon">📸</div>
+      <div><h3>料理写真を主役に据えたレイアウト</h3><p>提供いただける写真・テキスト素材を最大限活かし、見ただけで「食べたい」と思わせる大胆な構成。</p></div>
+    </div>
+    <div class="design-point">
+      <div class="d-icon">💼</div>
+      <div><h3>加盟ページはビジネス感で別設計</h3><p>一般客向けとトーンを変え、加盟ページはデータ・実績・信頼感を前面に。ビジネスマンが安心して問い合わせできる構成。</p></div>
+    </div>
+    <div class="design-point">
+      <div class="d-icon">📱</div>
+      <div><h3>レスポンシブ対応・SEO設計込み</h3><p>スマホ・タブレット・PC全対応。地域名＋ラーメンでの検索流入も意識したSEO設定を込みで対応。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="section estimate">
+  <div class="sec-label">Estimate</div>
+  <div class="sec-title-wrap">
+    <span class="sec-title-jp">概算見積もり。</span>
+    <span class="sec-title-en">Budget / 10 pages</span>
+  </div>
+  <p class="sec-body">ご提示の予算15万円（税抜）を軸に、ページ数・素材量・機能に応じて調整します。</p>
+  <div class="estimate-box">
+    <div class="estimate-header">
+      <h3>10ページ 標準構成プラン</h3>
+      <div class="estimate-price">15万〜<small>税込・相談可</small></div>
+    </div>
+    <div class="estimate-rows">
+      <div class="estimate-row"><span class="estimate-row-label">デザイン制作（PC・SP）</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">コーディング・WordPress実装</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">レスポンシブ対応</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">お問い合わせフォーム（種別選択付き）</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">Googleマップ埋め込み・SEO設定</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">納期目安</span><span class="estimate-row-val">最短対応可</span></div>
+    </div>
+    <div class="estimate-note">※ページ数の増減・アニメーション量・フランチャイズページの規模によって調整します。ヒアリング後に詳細見積もりをご提示します。</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process">
+  <div class="sec-label">Process</div>
+  <div class="sec-title-wrap">
+    <span class="sec-title-jp">進め方の流れ。</span>
+    <span class="sec-title-en">4 steps to launch</span>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-left"><div class="step-num">一</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>ヒアリング・ターゲット整理</h3>
+        <p>一般客・加盟希望者それぞれの訴求ポイントをオンラインで丁寧にすり合わせます。</p>
+        <span class="step-duration">〜3〜5日</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">二</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>デザイン案の提示・確認</h3>
+        <p>参考サイトを踏まえた和モダンなデザイン案を作成。ご確認・修正後に実装へ進みます。</p>
+        <span class="step-duration">〜1〜2週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">三</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>コーディング・実装</h3>
+        <p>WordPress実装・レスポンシブ対応・フォーム設置・SEO設定まで一貫対応。最短納期を意識して進めます。</p>
+        <span class="step-duration">〜2〜3週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">四</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>確認・修正・納品</h3>
+        <p>各デバイスでの表示・フォーム動作確認後、修正対応して納品。管理画面の操作説明も行います。</p>
+        <span class="step-duration">〜1週間</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio">
+  <div class="sec-label">Portfolio</div>
+  <div class="sec-title-wrap">
+    <span class="sec-title-jp">実績・ポートフォリオ。</span>
+    <span class="sec-title-en">Our works</span>
+  </div>
+  <div class="portfolio-links">
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>Webサイト・HP実装実績</h4><p>writeful.academy</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>LP・コーポレートサイト実績</h4><p>kairos-portfolio</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://shibue-shoten.github.io/shibue320/index.html" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>コーポレートサイト実績</h4><p>shibue-shoten</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <div class="sec-title-wrap" style="text-align:center">
+    <span class="sec-title-jp">まず、お話しさせてください。</span>
+    <span class="sec-title-en">Let's talk first</span>
+  </div>
+  <p class="sec-body" style="text-align:center;max-width:460px;margin:0 auto">ターゲット設計・ページ構成・フランチャイズページの訴求内容など、ヒアリングを通じて一緒に整理させていただきます。</p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">一般客への訴求とフランチャイズ加盟獲得、この二つを両立したサイト設計が必要な案件だと感じ、ご提案させていただきました。ぜひご一緒できますと幸いです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for nakamura_L様</p>
+</footer>
+
+</body>
+</html>
